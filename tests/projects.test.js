@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { PROJECTS } from "../src/constants/const.js";
+import { PROJECTS } from "../src/constants/projects.js";
 
 test("every project has a unique stable detail URL and a logo", () => {
   const slugs = PROJECTS.map((project) => project.slug);

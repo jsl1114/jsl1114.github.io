@@ -196,7 +196,7 @@ Three rules keep it honest:
 
 Two columns from `lg`, stacked below it: the message form on the left, direct
 channels on the right. Channels come from `CONTACT_CHANNELS` in
-`src/constants/const.js` — add one there, not in the component.
+`src/constants/contact.js` — add one there, not in the component.
 
 **No email channel.** Email is deliberately not listed anywhere on the page:
 it's on the CV, and the point is that people read that first. The form's own
@@ -241,7 +241,7 @@ The `/work` prefix keeps detail URLs separate from the static demos under
 `public/projects`. Project pages slide in from the right, with reduced-motion support;
 browser Back restores scroll and the expanded More Projects state.
 
-Project content lives in `PROJECTS` in `src/constants/const.js`. Each
+Project content lives in `PROJECTS` in `src/constants/projects.js`. Each
 project's `image` is its logo, shown beside the title. `reflections` contains editable first-person `{ title, description }` drafts
 about what was interesting and what I learned. Screenshot
 filenames refer to `src/assets/projects`; an empty array omits the gallery.

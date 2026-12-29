@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import ProjectCard from "./ProjectCard";
 import CompactProjectCard from "./CompactProjectCard";
-import { PROJECTS } from "@/constants/const";
+import { PROJECTS } from "@/constants/projects";
 import SectionHero from "./SectionHero";
 import { useHomeEntrance } from "@/hooks/useHomeEntrance";
 import {

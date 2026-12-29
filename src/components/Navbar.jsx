@@ -5,7 +5,7 @@ import { Sun, Moon } from "lucide-react";
 import CVIcon from "./CVIcon";
 import Logo from "../assets/logo.svg";
 import CV from "../assets/jason_liu_cv.pdf";
-import { SECTIONS } from "../constants/const.js";
+import { SECTIONS } from "../constants/sections.js";
 import { cn } from "@/lib/utils";
 import { ThemeContext } from "./ThemeProvider";
 

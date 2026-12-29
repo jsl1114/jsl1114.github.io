@@ -1,6 +1,7 @@
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import Education from "../components/Education";
+import Announcements from "../components/Announcements";
 import Experience from "../components/Experience";
 import Technologies from "../components/Technologies";
 import Projects from "../components/Projects";
@@ -9,9 +10,12 @@ import Footer from "../components/Footer";
 import ScrollCue from "../components/ScrollCue";
 import { motion } from "framer-motion";
 import { useHomeEntrance } from "@/hooks/useHomeEntrance";
+import { ANNOUNCEMENTS } from "@/constants/announcements";
+import { liveAnnouncements } from "@/lib/announcements";
 
 const Home = ({ projectsOpen, onProjectsOpenChange }) => {
   const firstVisit = useHomeEntrance();
+  const news = liveAnnouncements(ANNOUNCEMENTS);
   return (
     <>
       <Navbar />
@@ -27,8 +31,13 @@ const Home = ({ projectsOpen, onProjectsOpenChange }) => {
         >
           <Hero />
           <Technologies />
-          <ScrollCue targetId="experience" />
+          <ScrollCue targetId={news.length ? "news" : "experience"} />
         </section>
+        {news.length > 0 && (
+          <section id="news">
+            <Announcements items={news} />
+          </section>
+        )}
         <section id="experience">
           <Experience />
         </section>

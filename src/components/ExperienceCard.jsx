@@ -7,6 +7,25 @@ import { Dialog, DialogClose, DialogTrigger } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
 import { Expand } from "lucide-react";
 
+// A company without a logo file gets its initial, so the titles still line up
+// down the column.
+const CompanyLogo = ({ src, company, className }) =>
+  src ? (
+    <img
+      src={src}
+      alt=""
+      loading="lazy"
+      className={`shrink-0 rounded-lg border border-black/10 object-cover dark:border-white/10 ${className}`}
+    />
+  ) : (
+    <span
+      aria-hidden="true"
+      className={`grid shrink-0 place-items-center rounded-lg border border-black/10 font-display text-[var(--color-muted)] dark:border-white/10 dark:text-[var(--color-muted-dark)] ${className}`}
+    >
+      {company[0]}
+    </span>
+  );
+
 const ExperienceCard = ({
   time,
   company,
@@ -14,9 +33,12 @@ const ExperienceCard = ({
   role,
   location,
   link,
+  logo,
   additionalInfo,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const logoSrc =
+    logo && new URL(`../assets/companies/${logo}`, import.meta.url).href;
 
   const cardVariants = {
     hidden: { opacity: 0, x: -50 },
@@ -58,15 +80,22 @@ const ExperienceCard = ({
             }}
             className="w-full max-w-xl lg:w-3/4 card py-5 px-4 rounded-xl group cursor-pointer outline-none relative hover:bg-white/90 dark:hover:bg-white/[.07] transition-colors duration-300"
           >
-            <div className="mb-2 font-display text-xl leading-tight text-neutral-900 dark:text-white sm:justify-between sm:flex sm:items-baseline">
-              {role}
-              <br className="block sm:hidden" />
-              <span className="hidden sm:inline"> </span>
-              <span className="inline-flex items-center">
-                <div className="font-sans text-sm text-[var(--color-muted)] dark:text-[var(--color-muted-dark)] font-normal">
-                  {company}
-                </div>
-              </span>
+            <div className="mb-2 flex items-center gap-3">
+              <CompanyLogo
+                src={logoSrc}
+                company={company}
+                className="h-10 w-10 text-lg"
+              />
+              <div className="min-w-0 flex-1 font-display text-xl leading-tight text-neutral-900 dark:text-white sm:justify-between sm:flex sm:items-baseline">
+                {role}
+                <br className="block sm:hidden" />
+                <span className="hidden sm:inline"> </span>
+                <span className="inline-flex items-center">
+                  <div className="font-sans text-sm text-[var(--color-muted)] dark:text-[var(--color-muted-dark)] font-normal">
+                    {company}
+                  </div>
+                </span>
+              </div>
             </div>
 
             <ul className="pl-4 list-disc">
@@ -135,6 +164,11 @@ const ExperienceCard = ({
                     <div className="w-full overflow-y-auto p-6 sm:p-10">
                       <div className="flex items-start justify-between gap-6 mb-8">
                         <div className="min-w-0 flex-1">
+                          <CompanyLogo
+                            src={logoSrc}
+                            company={company}
+                            className="mb-5 h-14 w-14 text-2xl"
+                          />
                           <div className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--color-muted)] dark:text-[var(--color-muted-dark)] mb-3">
                             Experience
                           </div>

@@ -1,14 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ANNOUNCEMENTS, ANNOUNCEMENT_TYPES } from "../src/constants/announcements.js";
-import { liveAnnouncements } from "../src/lib/announcements.js";
+import { ANNOUNCEMENTS } from "../src/constants/announcements.js";
+import { liveAnnouncements, noteId } from "../src/lib/announcements.js";
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-test("every announcement has a known type, a title and valid dates", () => {
+test("every announcement has a title and valid dates", () => {
   for (const a of ANNOUNCEMENTS) {
     assert.ok(a.title, "title");
-    assert.ok(ANNOUNCEMENT_TYPES[a.type], `${a.title}: type "${a.type}"`);
     assert.match(a.date, DAY, `${a.title}: date`);
     if (a.expires) {
       assert.match(a.expires, DAY, `${a.title}: expires`);
@@ -16,6 +15,12 @@ test("every announcement has a known type, a title and valid dates", () => {
     }
     if (a.link) assert.ok(a.link.label && a.link.href, `${a.title}: link`);
   }
+});
+
+test("no two announcements share a date and title", () => {
+  // Entries in the list are told apart by these, so twins would collide.
+  const ids = ANNOUNCEMENTS.map(noteId);
+  assert.equal(new Set(ids).size, ids.length);
 });
 
 test("an announcement shows through its expiry day and drops off the day after", () => {

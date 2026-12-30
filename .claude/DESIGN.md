@@ -151,7 +151,7 @@ panels `1.2s` from `1.25s`, node removed at `2550ms`.
   for light mode. It also carries the 404 page and the entry curtain. Do not
   substitute a typographic "Jason Liu" wordmark for it. Section links centred
   at 14px with 40px gaps,
-  CV + theme toggle right at every width. It narrows to 4/5 width
+  news (while any is live) + CV + theme toggle right at every width. It narrows to 4/5 width
   and picks up a blurred ground past 24px of scroll (8px to expand again — the
   hysteresis stops trackpad jitter flipping it).
 - **The section links belong to the collapsed bar only.** At the top of the
@@ -233,6 +233,35 @@ arrow animation is dropped under `prefers-reduced-motion`.
 - Enters and leaves with a small fade-rise (8px), and takes the button
   `scale(1.03)` hover. It sits above `env(safe-area-inset-bottom)` so it clears
   the iOS home indicator.
+
+## News
+
+Live announcements from `src/constants/announcements.js` have no section and
+nothing on the landing view. They sit behind one button in the navbar
+(`src/components/NewsButton.jsx`), which is only there while something is
+live.
+
+- **The button** is just the number of live announcements in a small circle,
+  left of the CV. Filled ink until the drawer has been opened in this browser
+  tab, a hairline outline after that. No icon, no red dot.
+- **The drawer** slides in from the right over the usual dialog scrim: full
+  height, up to 28rem wide, always leaving 3rem of the page showing on a
+  phone. Same ground and hairline as the other dialogs, a "News" heading at
+  the section-heading size (`text-5xl`), the round close button, then the
+  list. Scrim, Escape and the close
+  button all shut it. It is a Radix dialog, so focus is trapped while it is
+  open.
+- **The list** (`NewsList.jsx`) is newest first, one entry per announcement,
+  divided by hairlines. Each opens on its day written out in serif italic
+  ("Sunday, December 27, 2026") instead of a small-caps eyebrow, with nothing else
+  on that line. Announcements have no type or category. Do not bring back an uppercase,
+  letter-spaced "TYPE · DATE" label here — it was tried and reads as
+  templated. Then the title
+  as a serif `h3` at 36px (32px on phones, `text-balance`), the muted body at
+  16px / 1.625 (15px on phones, `text-pretty`), and the link if there is one.
+  It scrolls inside the drawer.
+- It slides on the curve the navbar collapses on, 0.35s. Reduced motion makes
+  it a fade.
 
 ## Routing
 

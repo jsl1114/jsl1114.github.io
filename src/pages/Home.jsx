@@ -1,7 +1,6 @@
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import Education from "../components/Education";
-import Announcements from "../components/Announcements";
 import Experience from "../components/Experience";
 import Technologies from "../components/Technologies";
 import Projects from "../components/Projects";
@@ -18,7 +17,7 @@ const Home = ({ projectsOpen, onProjectsOpenChange }) => {
   const news = liveAnnouncements(ANNOUNCEMENTS);
   return (
     <>
-      <Navbar />
+      <Navbar news={news} />
       <motion.div
         className={`container mx-auto px-5 sm:px-8 ${firstVisit ? "" : "skip-entrance"}`}
         initial={firstVisit ? { opacity: 0 } : false}
@@ -31,13 +30,8 @@ const Home = ({ projectsOpen, onProjectsOpenChange }) => {
         >
           <Hero />
           <Technologies />
-          <ScrollCue targetId={news.length ? "news" : "experience"} />
+          <ScrollCue targetId="experience" />
         </section>
-        {news.length > 0 && (
-          <section id="news">
-            <Announcements items={news} />
-          </section>
-        )}
         <section id="experience">
           <Experience />
         </section>

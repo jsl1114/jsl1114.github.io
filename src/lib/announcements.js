@@ -13,3 +13,6 @@ export const liveAnnouncements = (announcements, now = new Date()) => {
     .filter((a) => a.date <= today && (!a.expires || a.expires >= today))
     .sort((a, b) => b.date.localeCompare(a.date));
 };
+
+// Tells one announcement from another in the list.
+export const noteId = (a) => `${a.date}|${a.title}`;

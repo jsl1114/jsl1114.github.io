@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils'
 import { Marquee } from '@/components/magicui/marquee'
 
-import { TECHNOLOGIES } from '@/constants/const'
+import { TECHNOLOGIES } from '@/constants/technologies'
 
 const firstRow = TECHNOLOGIES.slice(0, TECHNOLOGIES.length / 2)
 const secondRow = TECHNOLOGIES.slice(TECHNOLOGIES.length / 2)

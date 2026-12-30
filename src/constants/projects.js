@@ -1,198 +1,3 @@
-// Direct channels listed beside the contact form. `value` is what shows under
-// the label — keep it short enough to sit on one line.
-export const CONTACT_CHANNELS = [
-  {
-    label: "LinkedIn",
-    value: "in/jinsen-liu",
-    href: "https://www.linkedin.com/in/jinsen-liu/",
-    icon: "linkedin",
-  },
-  {
-    label: "GitHub",
-    value: "jsl1114",
-    href: "https://github.com/jsl1114",
-    icon: "github",
-  },
-  {
-    label: "Google Meet",
-    value: "Book a time with me",
-    href: "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1Ogi016XOjaq0g6Jiyi73-xI6tgs1M2OeZ-3exQTZAghPE6nOlV8qzS7re2m0D8Tw_6O29-3nZ",
-    icon: "meet",
-  },
-];
-
-export const SECTIONS = [
-  { name: "Home", id: "hero" },
-  { name: "Experience", id: "experience" },
-  { name: "Projects", id: "projects" },
-  { name: "Education", id: "education" },
-  { name: "Contact", id: "contact" },
-];
-
-export const EDUCATION = [
-  {
-    school: "New York University (Courant)",
-    degree: "B.A. in Computer Science",
-    year: "2022-2026",
-    location: "New York, NY",
-    coursework: [
-      "Web Development",
-      "Software Engineering",
-      "Data Structures",
-      "Algorithms",
-      "Database Systems",
-      "Machine Learning",
-      "Artificial Intelligence",
-      "Parallel Computing",
-    ],
-  },
-  {
-    school: "New York University (CAS & Stern)",
-    degree: "Minor in Business Studies",
-    year: "2024-2026",
-    location: "New York, NY",
-    gpa: "",
-    coursework: [
-      "Business Analytics",
-      "Financial Accounting",
-      "Marketing",
-      "Management",
-    ],
-  },
-];
-
-export const EXPERIENCE = [
-  {
-    link: "https://nyu.edu",
-    company: "New York University",
-    role: "Full Stack Software Engineer",
-    time: "Apr 2025 - Present",
-    location: "New York, NY",
-    desc: [
-      "Build, maintain and improve websites for NYU CAS IT, including the Foreign Language Placement Exam Portal, ULC Scheduler, Advising Portal, GPA Calculator, etc",
-      "Drive collaboration and innovation in a highly agile development environment, contributing to faster product iterations and improved team efficiency",
-    ],
-    additionalInfo: [
-      {
-        title: "Things I Like The Most",
-        content: [
-          "The unlimited diet coke and snack supply in the office (it fuels the code)",
-          "Seeing students actually use the tools I built without crashing them",
-          "The view from the window - concrete jungle dreams",
-        ],
-      },
-      {
-        title: "Fun Fact",
-        content: [
-          "I once debugged a production issue while eating a cookie",
-          "There is no window in my office so I had to step out for the view",
-        ],
-      },
-    ],
-  },
-  {
-    link: "https://scale.com",
-    company: "Scale AI",
-    role: "Software Engineer for AI Training",
-    time: "May 2024 - Present",
-    location: "Remote",
-    desc: [
-      "Conduct comprehensive evaluations of AI-generated code quality",
-      "Engineer and implement high-performing code solutions to complex programming challenges",
-    ],
-    additionalInfo: [
-      {
-        title: "Things I Like The Most",
-        content: [
-          "Teaching robots how to code better than humans (scary but cool)",
-          "Working in my pajamas",
-        ],
-      },
-    ],
-  },
-  {
-    link: "https://cs.nyu.edu/home/index.html",
-    company: "NYU Courant",
-    role: "Teaching Assistant",
-    time: "Sept 2023 - Dec 2023",
-    location: "New York, NY",
-    desc: [
-      "Assisted in grading assignments and exams, providing constructive feedback to students",
-      "Conducted weekly office hours to clarify concepts and provide additional support",
-    ],
-    additionalInfo: [
-      {
-        title: "Things I Like The Most",
-        content: [
-          "The 'Aha!' moment on a student's face",
-          "Being called 'Professor' by mistake (I didn't correct them)",
-          "Grading papers with a red pen – it's oddly satisfying",
-        ],
-      },
-      {
-        title: "Fun Fact",
-        content: [
-          "I learned more from the students' questions than they did from me",
-        ],
-      },
-    ],
-  },
-  {
-    link: "https://www.linkedin.com/company/huaxi-securities-co-ltd/",
-    company: "Huaxi Securities Co. Ltd.",
-    role: "Software Engineer Intern",
-    time: "June 2023 - Aug 2023",
-    location: "Chengdu, China",
-    desc: [
-      "Enhanced website stability through the implementation of End-to-End (E2E) testing using cypress for services",
-      "Documented API for comprehensive reference and streamlined processes, increased efficiency by 20%",
-    ],
-    additionalInfo: [
-      {
-        title: "Things I Like The Most",
-        content: [
-          "The amazing hot pot lunches in Chengdu",
-          "Learning that 'stable' is a relative term",
-          "My first code merge that didn't break the build",
-        ],
-      },
-      {
-        title: "Fun Fact",
-        content: [
-          "I spent 20% of my time coding and 80% trying to understand the legacy codebase",
-        ],
-      },
-    ],
-  },
-];
-
-export const TECHNOLOGIES = [
-  "react",
-  "next.js",
-  "vue.js",
-  "javascript",
-  "typescript",
-  "mongodb",
-  "nodedotjs",
-  "vite",
-  "vitepress",
-  "express",
-  "vim",
-  "git",
-  "github",
-  "gitee",
-  "gitlab",
-  "vercel",
-  "netlify",
-  "c",
-  "cplusplus",
-  "python",
-  "sqlite",
-  "mysql",
-  "jupyter",
-  "tensorflow",
-];
-
 // Project reflections are editable first-person drafts.
 export const PROJECTS = [
   {
@@ -245,7 +50,15 @@ export const PROJECTS = [
       },
     ],
     desc: "A browser Blackjack game with ranked seasons, 78 badges, 43 collectible card backs and 17 tables, hands graded D to SSS for rarity and shared as images, a Hall of Fame and a Hall of Shame, a basic-strategy coach, doubles and splits, and a daily challenge with the same deal for everyone.",
-    technologies: ["HTML", "CSS", "JavaScript", "SVG", "Canvas API", "Web Audio API", "node:test"],
+    technologies: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "SVG",
+      "Canvas API",
+      "Web Audio API",
+      "node:test",
+    ],
     urls: {
       github:
         "https://github.com/jsl1114/jsl1114.github.io/tree/v2/public/projects/brownjack",
@@ -387,7 +200,17 @@ export const PROJECTS = [
       live: "https://jsl1114.github.io/projects/terminal_website/index.html",
     },
     image: "term.webp",
-    screenshots: ["term1.webp","term3.webp","term4.webp","term5.webp","term6.webp","term7.webp","term8.webp","term9.webp","term10.webp",],
+    screenshots: [
+      "term1.webp",
+      "term3.webp",
+      "term4.webp",
+      "term5.webp",
+      "term6.webp",
+      "term7.webp",
+      "term8.webp",
+      "term9.webp",
+      "term10.webp",
+    ],
   },
   {
     title: "Portfolio Website (v2.3)",

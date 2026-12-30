@@ -1,4 +1,4 @@
-import { EDUCATION } from "@/constants/const";
+import { EDUCATION } from "@/constants/education";
 import EducationCard from "./EducationCard";
 import { motion } from "framer-motion";
 import { useHomeEntrance } from "@/hooks/useHomeEntrance";

@@ -9,12 +9,15 @@ import Footer from "../components/Footer";
 import ScrollCue from "../components/ScrollCue";
 import { motion } from "framer-motion";
 import { useHomeEntrance } from "@/hooks/useHomeEntrance";
+import { ANNOUNCEMENTS } from "@/constants/announcements";
+import { liveAnnouncements } from "@/lib/announcements";
 
 const Home = ({ projectsOpen, onProjectsOpenChange }) => {
   const firstVisit = useHomeEntrance();
+  const news = liveAnnouncements(ANNOUNCEMENTS);
   return (
     <>
-      <Navbar />
+      <Navbar news={news} />
       <motion.div
         className={`container mx-auto px-5 sm:px-8 ${firstVisit ? "" : "skip-entrance"}`}
         initial={firstVisit ? { opacity: 0 } : false}

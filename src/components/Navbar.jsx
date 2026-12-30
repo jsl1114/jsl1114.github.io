@@ -3,9 +3,10 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import ReactGA from "react-ga4";
 import { Sun, Moon } from "lucide-react";
 import CVIcon from "./CVIcon";
+import NewsButton from "./NewsButton";
 import Logo from "../assets/logo.svg";
 import CV from "../assets/jason_liu_cv.pdf";
-import { SECTIONS } from "../constants/const.js";
+import { SECTIONS } from "../constants/sections.js";
 import { cn } from "@/lib/utils";
 import { ThemeContext } from "./ThemeProvider";
 
@@ -35,7 +36,7 @@ const CvLink = ({ compact }) => (
   </a>
 );
 
-const Navbar = () => {
+const Navbar = ({ news }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
   const { theme, toggleTheme } = useContext(ThemeContext);
@@ -265,6 +266,7 @@ const Navbar = () => {
                 transition={enter}
                 className="flex items-center justify-end gap-1"
               >
+                {news.length > 0 && <NewsButton notes={news} compact />}
                 <CvLink compact />
                 {themeToggle("ml-2")}
               </motion.div>
@@ -277,6 +279,7 @@ const Navbar = () => {
                 transition={enter}
                 className="flex items-center justify-end gap-3"
               >
+                {news.length > 0 && <NewsButton notes={news} />}
                 <CvLink />
                 {themeToggle("ml-1")}
               </motion.div>

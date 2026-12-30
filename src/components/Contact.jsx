@@ -12,7 +12,7 @@ import { CalendarClock, Loader2, Send } from "lucide-react";
 import { FaLinkedinIn } from "react-icons/fa6";
 import { FiGithub } from "react-icons/fi";
 import { MdArrowOutward } from "react-icons/md";
-import { CONTACT_CHANNELS } from "@/constants/const.js";
+import { CONTACT_CHANNELS } from "@/constants/contact.js";
 
 const CHANNEL_ICONS = {
   linkedin: FaLinkedinIn,

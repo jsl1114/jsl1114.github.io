@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { PROJECTS } from "@/constants/const";
+import { PROJECTS } from "@/constants/projects";
 import ProjectLinks from "@/components/ProjectLinks";
 import ProjectGallery from "@/components/ProjectGallery";
 import Footer from "@/components/Footer";

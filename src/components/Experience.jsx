@@ -1,4 +1,4 @@
-import { EXPERIENCE } from "@/constants/const";
+import { EXPERIENCE } from "@/constants/experience";
 import ExperienceCard from "./ExperienceCard";
 import { motion } from "framer-motion";
 import { useHomeEntrance } from "@/hooks/useHomeEntrance";
@@ -36,6 +36,7 @@ const Experience = () => {
             desc={e.desc}
             location={e.location}
             link={e.link}
+            logo={e.logo}
             additionalInfo={e.additionalInfo}
           />
         ))}
